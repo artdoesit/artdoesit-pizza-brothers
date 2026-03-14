@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Brothers | Artdoesit 3D UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body class="bg-[#1a1a1a] text-white font-sans selection:bg-orange-500">
+
+    <main class="min-h-screen p-4 md:p-8 flex flex-col gap-8 items-center">
+
+        <section id="hero" class="relative w-full max-w-6xl h-[500px] rounded-3xl overflow-hidden shadow-2xl flex items-center justify-center">
+            
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center brightness-50"></div>
+            
+            <div class="relative z-10 backdrop-blur-md bg-white/10 border border-white/20 p-8 rounded-[40px] shadow-2xl flex flex-col items-center text-center max-w-lg">
+                <h1 class="text-5xl font-bold mb-2 drop-shadow-lg">Pizza Brothers</h1>
+                <p class="text-orange-300 italic mb-6">"Better than your pizza cravings."</p>
+
+                <div class="w-64 h-64 mb-6 transition-transform hover:scale-110 duration-500 cursor-pointer">
+                    <img src="https://pngimg.com/uploads/pizza/pizza_PNG44048.png" alt="3D Pizza" class="w-full h-full object-contain drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)]">
+                </div>
+
+                <div class="flex gap-4">
+                    <button class="bg-orange-600 hover:bg-orange-500 px-6 py-3 rounded-xl font-bold shadow-[0_8px_0_rgb(154,52,18)] active:shadow-none active:translate-y-1 transition-all">
+                        Order Online
+                    </button>
+                    <button class="bg-white/20 hover:bg-white/30 backdrop-blur-sm px-6 py-3 rounded-xl font-bold border border-white/30 transition-all">
+                        View Menu
+                    </button>
+                </div>
+            </div>
+        </section>
+        <section id="menu" class="w-full max-w-6xl mt-12">
+    <div class="flex justify-between items-end mb-8">
+        <div>
+            <h2 class="text-3xl font-bold text-white">3D Menu Selection</h2>
+            <p class="text-gray-400">Hand-crafted flavors from Artdoesit</p>
+        </div>
+        <button class="text-orange-500 font-semibold hover:underline">View All Menu →</button>
+    </div>
+
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-6 pt-10">
+                <div class="group relative white-glass backdrop-blur-xl border border-white/10 p-6 rounded-[30px] hover:bg-white/10 transition-all duration-500 hover:-translate-y-4 cursor-pointer text-center">
+                    <div class="relative -mt-16 mb-4 transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-500"><img src="https://pngimg.com/uploads/pizza/pizza_PNG44048.png" alt="Pizza" class="w-40 mx-auto drop-shadow-2xl"></div>
+                    <h3 class="text-xl font-bold">Loaded Cheese</h3>
+                    <p class="text-gray-400 text-sm mb-4 italic">Minal Residency Bestseller</p>
+                    <div class="flex justify-between items-center"><span class="text-orange-500 font-black text-lg">₹349</span><button class="bg-white text-black text-[10px] font-black px-4 py-2 rounded-full uppercase hover:bg-orange-500 hover:text-white transition-colors">ADD TO CART</button></div>
+                </div>
+               <div class="group relative white-glass backdrop-blur-xl border border-white/10 p-6 rounded-[30px] hover:bg-white/10 transition-all duration-500 hover:-translate-y-4 cursor-pointer text-center">
+    
+    <div class="relative -mt-20 mb-4 transform group-hover:scale-125 group-hover:-rotate-12 group-hover:translate-y-[-10px] transition-all duration-700 ease-out">
+        <img src="https://www.pngarts.com/files/3/Chicken-Burger-PNG-Transparent-Image.png" 
+             alt="Veg Tikki Burger" 
+             class="w-40 mx-auto drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)] group-hover:drop-shadow-[0_30px_50px_rgba(249,115,22,0.3)]">
+        
+        <div class="absolute inset-0 bg-orange-500/0 group-hover:bg-orange-500/10 blur-3xl rounded-full transition-all duration-500"></div>
+    </div>
+
+    <h3 class="text-xl font-bold tracking-tight">Tikki Burger</h3>
+    <p class="text-gray-400 text-sm mb-4 italic">Crispy Veg Patty & Fresh Greens</p>
+
+    <div class="flex justify-between items-center bg-black/20 p-3 rounded-2xl">
+        <span class="text-orange-500 font-black text-xl">₹129</span>
+        <button class="bg-white text-black text-[10px] font-black px-5 py-2.5 rounded-full uppercase hover:bg-orange-500 hover:text-white transition-all active:scale-90 shadow-lg">
+            ADD TO CART
+        </button>
+    </div>
+</div>
+        </section>
+
+    </main>
+<script>
+    // 1. Elements find karna
+    const heroSection = document.querySelector('#hero');
+    const heroCard = document.querySelector('#hero .relative.z-10');
+    const pizzaImg = document.querySelector('#hero img');
+
+    // --- OVERLAP FIX START ---
+    // Top Bar (fixed) ke liye space banana taaki overlap na ho
+    if (heroSection) {
+        heroSection.style.marginTop = "100px"; // Top bar ki height ke hisaab se gap
+        heroSection.style.paddingTop = "20px";  // Extra breathing space
+    }
+    // --- OVERLAP FIX END ---
+
+    // 2. Mouse movement listener
+    heroSection.addEventListener('mousemove', (e) => {
+        // Calculate mouse position
+        let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+        let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+
+        // 3. Apply rotation to Glass Card
+        if (heroCard) {
+            heroCard.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        }
+        
+        // 4. Pop the Pizza out (3D Depth)
+        if (pizzaImg) {
+            pizzaImg.style.transform = `translateZ(100px) rotateZ(${xAxis * 2}deg)`;
+        }
+    });
+
+    // 5. Reset position when mouse leaves
+    heroSection.addEventListener('mouseleave', () => {
+        if (heroCard) {
+            heroCard.style.transition = "all 0.5s ease";
+            heroCard.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        }
+        if (pizzaImg) {
+            pizzaImg.style.transition = "all 0.5s ease";
+            pizzaImg.style.transform = `translateZ(0px) rotateZ(0deg)`;
+        }
+    });
+</script>
+<style>
+    /* Sirf Menu aur uske niche ke sections ko center karne ke liye */
+    #menu, #about, #reviews, #location {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Menu Grid ko center karne ke liye */
+    #menu .grid {
+        display: grid !important;
+        justify-items: center !important; /* Items ko grid ke andar center rakhta hai */
+        width: 100% !important;
+        max-width: 1200px !important;
+    }
+
+    /* Agar koi container left bhag raha hai */
+    .max-w-6xl {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+</style>
+<section id="reviews" class="w-full max-w-6xl mt-20">
+    <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold">What Our Brothers Say</h2>
+        <div class="flex justify-center gap-1 mt-2 text-orange-500">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span class="text-gray-600">★</span>
+            <span class="ml-2 text-white font-medium">4.4/5 Rating</span>
+        </div>
+    </div>
+
+    <div class="flex flex-wrap md:flex-nowrap gap-6 overflow-x-auto pb-8 scrollbar-hide">
+        
+        <div class="min-w-[300px] flex-1 p-8 white-glass border border-white/10 rounded-[35px] backdrop-blur-xl hover:border-orange-500/50 transition-all duration-300">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-orange-500 to-yellow-500 flex items-center justify-center font-bold">R</div>
+                <div>
+                    <h4 class="font-bold">Rhea Sanjeev</h4>
+                    <p class="text-xs text-gray-500">Local Guide</p>
+                </div>
+            </div>
+            <p class="text-gray-300 leading-relaxed italic">"Trust me this place serves better pizzas than big chains. If you get pizza cravings, visit this outlet!"</p>
+            <div class="mt-4 text-yellow-500 text-sm">★★★★★</div>
+        </div>
+
+        <div class="min-w-[300px] flex-1 p-8 white-glass border border-white/10 rounded-[35px] backdrop-blur-xl hover:border-orange-500/50 transition-all duration-300">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center font-bold">G</div>
+                <div>
+                    <h4 class="font-bold">Gazal Nakra</h4>
+                    <p class="text-xs text-gray-500">Local Guide</p>
+                </div>
+            </div>
+            <p class="text-gray-300 leading-relaxed italic">"Nice outlet in Minal shopping street. Service is quick and street side parking is available."</p>
+            <div class="mt-4 text-yellow-500 text-sm">★★★★★</div>
+        </div>
+
+        <div class="min-w-[300px] flex-1 p-8 white-glass border border-white/10 rounded-[35px] backdrop-blur-xl hover:border-orange-500/50 transition-all duration-300">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-500 flex items-center justify-center font-bold">A</div>
+                <div>
+                    <h4 class="font-bold">Ashish Gupta</h4>
+                    <p class="text-xs text-gray-500">Local Guide</p>
+                </div>
+            </div>
+            <p class="text-gray-300 leading-relaxed italic">"Superb place. The taste of pizza was very good. Definitely recommend for cheesy cravings."</p>
+            <div class="mt-4 text-yellow-500 text-sm">★★★★★</div>
+        </div>
+
+    </div>
+</section>
+<section id="about" class="w-full max-w-6xl mt-20 px-4">
+    <div class="relative group white-glass backdrop-blur-2xl border border-white/10 rounded-[40px] p-8 md:p-16 overflow-hidden shadow-2xl">
+        
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-orange-600/20 rounded-full blur-3xl group-hover:bg-orange-600/40 transition-all duration-700"></div>
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-yellow-500/10 rounded-full blur-3xl group-hover:bg-yellow-500/30 transition-all duration-700"></div>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h2 class="text-4xl md:text-5xl font-black tracking-tighter">
+                    Our <span class="text-orange-500">Brotherhood</span> <br> Story
+                </h2>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Pizza Brothers is a popular pizza spot in <span class="text-white font-semibold">Minal Residency, Bhopal</span>. Hum sirf pizza nahi banate, hum "cheesy memories" banate hain. Known for our loaded cheese crusts and refreshing cold coffee, we believe in premium taste at pocket-friendly prices.
+                </p>
+                
+                <div class="flex gap-8 py-4">
+                    <div>
+                        <span class="block text-3xl font-bold text-white">4.4</span>
+                        <span class="text-xs uppercase text-orange-500 font-bold tracking-widest">Google Rating</span>
+                    </div>
+                    <div>
+                        <span class="block text-3xl font-bold text-white">110+</span>
+                        <span class="text-xs uppercase text-orange-500 font-bold tracking-widest">Daily Lovers</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-6 white-glass border border-white/10 rounded-3xl hover:translate-y-[-10px] transition-transform duration-500">
+                    <span class="text-3xl">🍕</span>
+                    <h4 class="mt-4 font-bold text-sm">Fresh Base</h4>
+                </div>
+                <div class="p-6 white-glass border border-white/10 rounded-3xl translate-y-8 hover:translate-y-[22px] transition-transform duration-500">
+                    <span class="text-3xl">🧀</span>
+                    <h4 class="mt-4 font-bold text-sm">Real Cheese</h4>
+                </div>
+                <div class="p-6 white-glass border border-white/10 rounded-3xl hover:translate-y-[-10px] transition-transform duration-500">
+                    <span class="text-3xl">🚀</span>
+                    <h4 class="mt-4 font-bold text-sm">Fast Service</h4>
+                </div>
+                <div class="p-6 white-glass border border-white/10 rounded-3xl translate-y-8 hover:translate-y-[22px] transition-transform duration-500">
+                    <span class="text-3xl">☕</span>
+                    <h4 class="mt-4 font-bold text-sm">Best Coffee</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="location" class="w-full max-w-6xl mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
+    
+    <div class="location-card-container group h-[450px] w-full [perspective:1000px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+        <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] card-inner shadow-2xl">
+            
+            <<div class="absolute inset-0 w-full h-full backface-hidden rounded-[50px] overflow-hidden border border-white/10 shadow-2xl bg-[#1a1a1a]">
+    
+    <img src="assets/image/your-front-image.png" 
+         alt="Pizza Brothers Front View" 
+         class="w-full h-full object-contain p-4 transition-transform duration-700 group-hover:scale-105">
+    
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none flex flex-col justify-end p-10 text-left">
+        <span class="text-orange-500 font-black text-[10px] uppercase tracking-[0.2em] mb-2 animate-pulse">
+            📍 Tap to see more
+        </span>
+        <h3 class="text-3xl font-black uppercase tracking-tighter">Visit Pizza Brothers</h3>
+    </div>
+</div>
+
+            <div class="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-[50px] overflow-hidden border border-white/20 bg-[#1a1a1a]">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.0245644131584!2d77.4691456758652!3d23.242171107577573!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c427877b6058d%3A0x6b49049a463273e3!2sPizza%20Brothers!5e0!3m2!1sen!2sin!4v1710400000000!5m2!1sen!2sin" 
+                        class="w-full h-full grayscale invert opacity-70" 
+                        style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+                <div class="absolute top-8 left-8 backdrop-blur-md bg-green-500/20 border border-green-500/40 px-5 py-2 rounded-full flex items-center gap-2">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="text-[10px] font-black text-green-400 uppercase tracking-widest">Live Map</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="space-y-8">
+        <h2 class="text-5xl font-black tracking-tighter uppercase">Visit the <br> <span class="text-orange-500">HQ</span></h2>
+        <div class="p-8 white-glass border border-white/10 rounded-[40px] space-y-6">
+            <p class="text-white text-xl font-medium leading-tight">Minal Shopping St, Sector E, Phase 6, Minal Residency, Bhopal, MP</p>
+            <div class="flex gap-4">
+                <a href="https://maps.app.goo.gl/..." target="_blank" class="flex-1 bg-orange-600 hover:bg-orange-500 text-center py-4 rounded-2xl font-bold shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95">
+                    <span>📍</span> Get Directions
+                </a>
+                <a href="tel:+910000000000" class="flex-1 bg-white/10 hover:bg-white/20 border border-white/20 text-center py-4 rounded-2xl font-bold backdrop-blur-md flex items-center justify-center gap-2 transition-transform active:scale-95">
+                    <span>📞</span> Call Now
+                </a>
+            </div>
+        </div>
+    </div>
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 z-[999] w-[90%] max-w-5xl">
+    <div class="backdrop-blur-2xl bg-white/10 border border-white/20 px-8 h-16 rounded-[30px] shadow-2xl flex justify-between items-center transform transition-transform hover:scale-[1.01]">
+        
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-600 rounded-lg shadow-inner flex items-center justify-center font-bold text-sm">PB</div>
+            <span class="hidden sm:block font-bold tracking-tight text-white uppercase text-[10px]">Pizza Brothers</span>
+        </div>
+
+        <div class="hidden md:flex gap-6 lg:gap-8 text-[10px] font-black uppercase tracking-widest text-gray-300">
+            <a href="#hero" class="hover:text-orange-500 transition-colors">Home</a>
+            <a href="#about" class="hover:text-orange-500 transition-colors border-b-2 border-transparent hover:border-orange-500 pb-1">About Us</a>
+            <a href="#menu" class="hover:text-orange-500 transition-colors">Menu</a>
+            <a href="#reviews" class="hover:text-orange-500 transition-colors border-b-2 border-transparent hover:border-orange-500 pb-1">Reviews</a>
+            <a href="#location" class="hover:text-orange-500 transition-colors">Visit</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button class="bg-orange-600 hover:bg-orange-500 px-6 py-2.5 rounded-full text-[10px] font-black shadow-[0_4px_0_rgb(154,52,18)] active:shadow-none active:translate-y-1 transition-all uppercase">
+                ORDER NOW
+            </button>
+        </div>
+    </div>
+</nav>
+<body class="bg-[#0d0d0d] text-white flex flex-col items-center">
+
+    <main class="w-full flex flex-col items-center gap-24 px-4 md:px-0">
+        
+        </main>
+
+</body>
+</body>
+<main class="w-full flex flex-col items-center justify-center gap-24 px-4 overflow-x-hidden">
+
+    </main>
+</html>
+
+<footer class="relative w-full py-20 mt-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.05]" 
+         style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 4px 4px;">
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 flex flex-col items-center">
+        
+        <div class="mb-8">
+            <h2 class="dot-matrix-text text-5xl md:text-7xl font-black tracking-tighter">
+                Artdoesit
+            </h2>
+        </div>
+
+        <p class="text-gray-500 text-[10px] uppercase tracking-[0.4em] mb-10 font-bold">
+            Crafting Digital Excellence • 2026
+        </p>
+
+        <div class="flex gap-8 text-[10px] font-black uppercase tracking-widest text-gray-400">
+            <a href="#" class="hover:text-black transition-colors">Instagram</a>
+            <a href="#" class="hover:text-black transition-colors">Twitter</a>
+            <a href="#" class="hover:text-black transition-colors">Linkedin</a>
+        </div>
+
+        <div class="w-full h-[1px] bg-black/5 mt-16 mb-8"></div>
+        <p class="text-gray-400 text-[9px] uppercase tracking-widest">
+            © Pizza Brothers by Artdoesit. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+<style>
+    /* Dot Matrix Font Style for Artdoesit */
+    .dot-matrix-text {
+        color: #1a1a1a;
+        display: inline-block;
+        /* Creating a 'dotted' text effect using background-clip */
+        background-image: radial-gradient(circle, #000 40%, transparent 40%);
+        background-size: 4px 4px;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+    }
+
+    footer {
+        background-color: #fcfcfc; /* Not perfectly white, but 'Paper White' */
+        border-top: 1px solid rgba(0,0,0,0.05);
+    }
+</style>

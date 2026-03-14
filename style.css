@@ -1,0 +1,122 @@
+#hero {
+    perspective: 1000px; /* This creates the 3D depth field */
+}
+
+#hero .relative.z-10 {
+    transform-style: preserve-3d; /* This tells children to move in 3D */
+    transition: transform 0.1s ease;
+}
+
+#hero img {
+    transition: transform 0.1s ease;
+}
+#location .group:hover {
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: transform 0.6s ease-out;
+}
+:root {
+    --primary-orange: #ea580c;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+/* Purani styles ke niche ye add karein */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+    background: #0d0d0d; /* Pitch black for that premium 3D look */
+}
+
+#main-wrapper {
+    display: grid;
+    place-items: center; /* Sab kuch center mein lane ke liye */
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Corner Accents - Jo corners ko "connect" karenge */
+.corner-accent {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(234, 88, 12, 0.3); /* Low opacity orange */
+    pointer-events: none;
+}
+.top-left { top: 20px; left: 20px; border-right: 0; border-bottom: 0; border-radius: 15px 0 0 0; }
+.top-right { top: 20px; right: 20px; border-left: 0; border-bottom: 0; border-radius: 0 15px 0 0; }
+.bottom-left { bottom: 20px; left: 20px; border-right: 0; border-top: 0; border-radius: 0 0 0 15px; }
+.bottom-right { bottom: 20px; right: 20px; border-left: 0; border-top: 0; border-radius: 0 0 15px 0; }
+/* 1. Card container transition logic */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d; /* Isse elements 3D space mein rehte hain */
+}
+
+/* 2. Jab card flip ho toh 180 degree ghume */
+.location-card-container.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* 3. Front aur Back side dono ke liye common styles */
+.location-card-container .card-inner > div {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Safari support */
+    backface-visibility: hidden; /* Isse pichla hissa hide hota hai */
+}
+
+/* 4. Back side ko pehle se hi 180 degree ghuma kar rakhein */
+.location-card-container .card-inner > div:last-child {
+    transform: rotateY(180deg);
+}
+main > section {
+    width: 100%;
+    max-width: 1200px; /* Laptop par content ko failne se rokta hai */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+/* Overlap Fix & Centering */
+#hero {
+    margin-top: 0; /* Kyunki Navbar floating hai */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 3D Plate Rotation Animation */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+    animation: spin 20s linear infinite;
+}
+
+/* Depth effect for the plate */
+#rotating-plate {
+    background: radial-gradient(circle, #2a2a2a 0%, #000 100%);
+    border: 15px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 
+        inset 0 0 50px rgba(0,0,0,1),
+        0 30px 60px rgba(0,0,0,0.9);
+}
+/* style.css ke bilkul niche */
+.white-glass {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
